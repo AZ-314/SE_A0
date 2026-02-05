@@ -25,18 +25,16 @@ public class FirstFragment extends Fragment {
             Bundle savedInstanceState
     ) {
 
-       View fragmentFirstLayout = binding.getRoot() ;
-       showCountTextView = fragmentFirstLayout.findViewById(R.id.textview_first) ;
-
-       return fragmentFirstLayout ;
+        binding = FragmentFirstBinding.inflate(inflater, container, false);
+        return binding.getRoot();
     }
 
     private void countMe(View v)
     {
-        String countString = showCountTextView( getText().toString()) ;
+        String countString = binding.textviewFirst.getText().toString() ;
         Integer count = Integer.parseInt(countString) ;
         count++ ;
-        showCountTextView.setText( count.toString() ) ;
+        binding.textviewFirst.setText( count.toString() ) ;
 
     }
 
